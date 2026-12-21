@@ -1,0 +1,25 @@
+CONTROL DE HORAS — versión con integración preparada para Google Drive
+
+IMPORTANTE: la sincronización con Drive NO funcionará hasta configurar un Client ID propio de Google Cloud. No se puede usar de forma segura una credencial genérica compartida.
+
+Configuración resumida:
+1. En Google Cloud Console crea un proyecto.
+2. Habilita Google Drive API.
+3. Configura OAuth consent screen (tipo External si corresponde; añade tu cuenta como usuario de prueba mientras esté en Testing).
+4. Crea un OAuth Client ID de tipo Web application.
+5. Añade el origen HTTPS donde alojarás la aplicación en Authorized JavaScript origins (por ejemplo https://tu-dominio.example). No uses file://.
+6. Copia el Client ID y reemplaza en index.html:
+   const CLIENT_ID='PEGA_AQUI_TU_CLIENT_ID_DE_GOOGLE';
+   por el Client ID terminado en .apps.googleusercontent.com.
+7. Publica los archivos por HTTPS y abre la aplicación en Chrome Android.
+
+Funcionamiento:
+- Los registros se guardan primero en localStorage del teléfono.
+- Al registrar, editar, borrar, cambiar la tarifa o el pago real, intenta actualizar un único archivo JSON en la carpeta "Control de Horas" de Drive.
+- Si no hay internet, los cambios permanecen localmente y se intenta sincronizar cuando vuelve la conexión mientras la sesión de autorización siga vigente.
+- Para reconectar tras expirar el token, pulsa "Conectar Google Drive" otra vez.
+- La app solicita el permiso drive.file, que limita el acceso a los archivos creados/abiertos por esta aplicación.
+- Conserva también una copia exportada periódicamente.
+
+Limitación de esta entrega:
+El código de Drive está preparado, pero no se ha conectado a tu cuenta ni se ha probado con un Client ID real. La app aún no genera un APK nativo. La autorización de Google puede requerir volver a pulsar conectar cuando caduque el token.

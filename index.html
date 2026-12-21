@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#247d99"><title>Control de Horas</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--blue:#247d99;--bg:#f1f5f7;--ink:#17232b;--muted:#66747c;--line:#dce4e8;--green:#e2f5eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--blue);color:white;padding:18px 17px 15px;position:sticky;top:0;z-index:2;box-shadow:0 2px 7px #0002}.brand{font-size:20px;font-weight:750}.sub{font-size:13px;opacity:.85}
+main{max-width:620px;margin:auto;padding:12px 12px 28px}.sync{background:#fff3d9;border:1px solid #f0d99c;color:#775819;text-align:center;padding:9px;border-radius:10px;font-size:13px;margin:3px 0 12px}.sync.ok{background:var(--green);border-color:#b9e5cc;color:#286b4b}
+.monthnav{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px}.monthnav button{width:42px;height:40px;border:1px solid var(--line);border-radius:10px;background:white;font-size:22px;color:#42545d}.monthnav strong{font-size:21px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;margin:0 0 11px;box-shadow:0 2px 5px #17232b12}.summary{text-align:center}.eyebrow{font-size:13px;color:#48565e;font-weight:650}.big{font-size:34px;font-weight:800;margin:2px 0}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#edf5f1;color:#286b4b;padding:5px 10px;border-radius:20px;margin-top:8px;font-size:13px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:left}.metric{background:#f5f8fa;border-radius:9px;padding:9px}.metric span{display:block;color:var(--muted);font-size:12px}.metric b{font-size:18px}.diff{color:#a33}
+.entryhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;margin-bottom:9px}.datechip{font-size:12px;background:#eef2f4;color:#53616a;padding:3px 8px;border-radius:20px}.entrygrid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:5px;align-items:end}.entrygrid small{display:block;color:var(--muted);font-size:12px}.entrygrid b{font-size:14px;white-space:nowrap}.edit{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:18px}
+.primary{width:100%;border:0;border-radius:10px;background:var(--blue);color:white;padding:13px;font-size:16px;font-weight:650;margin:4px 0 9px}.secondaryrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.secondary{border:1px solid var(--line);border-radius:10px;background:white;padding:11px 6px;font-weight:650}button{cursor:pointer}
+dialog{border:0;border-radius:16px;padding:0;width:min(94vw,440px);box-shadow:0 15px 55px #0005}dialog::backdrop{background:#10232d88}.modal{padding:18px}.modal h2{margin:0 0 14px}.field{margin:10px 0}.field label{display:block;font-size:13px;color:#53616a;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border:1px solid #cbd6dc;border-radius:9px;font:inherit;background:white}.timeparts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1;padding:12px;border:0;border-radius:9px;font-weight:650}.cancel{background:#edf1f3}.save{background:var(--blue);color:white}.danger{background:#fae8e8;color:#9b2828}.toolbar{display:flex;gap:8px;margin-top:9px}.toolbar button{flex:1;font-size:13px}
+@media(max-width:370px){.entrygrid b{font-size:12px}.big{font-size:30px}}
+</style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<header><div class="brand">▣ &nbsp;Control de Horas</div><div class="sub">Registro de jornadas y pagos</div></header>
+<main>
+<div class="sync" id="syncStatus">● Respaldo de Google Drive sin configurar</div>
+<div class="monthnav"><button id="prev">‹</button><strong id="monthTitle"></strong><button id="next">›</button></div>
+<section class="card summary">
+<div class="eyebrow">RESUMEN DEL MES</div><div class="big" id="totalHours">0 h</div><div class="muted" id="weekend"></div>
+<div class="pill">Valor hora: <b id="rateLabel">5,00 €</b></div>
+<div class="paygrid">
+<div class="metric"><span>Pago calculado</span><b id="calcPay">0,00 €</b></div><div class="metric"><span>Pago real recibido</span><b id="realPayLabel">0,00 €</b></div>
+<div class="metric"><span>Horas pagadas (equiv.)</span><b id="paidHours">0 h</b></div><div class="metric"><span>Diferencia de horas</span><b id="hourDiff">0 h</b></div>
+<div class="metric"><span>Diferencia en dinero</span><b id="moneyDiff">0,00 €</b></div><div class="metric"><span>Jornadas registradas</span><b id="daysCount">0</b></div>
+</div>
+<div class="field" style="text-align:left;margin:13px 0 0"><label for="realPay">Introducir pago real recibido este mes (€)</label><input id="realPay" type="number" min="0" step=".01" placeholder="0,00"></div>
+<div class="field" style="text-align:left;margin:9px 0 0"><label for="rate">Valor por hora (€)</label><input id="rate" type="number" min="0" step=".01" value="5"></div>
+</section>
+<div id="entries"></div>
+<button class="primary" id="add">＋ Registrar horario</button>
+<div class="secondaryrow"><button class="secondary" id="annual">▥ Resumen anual</button><button class="secondary" id="driveConnect">☁ Conectar Google Drive</button></div>
+<div class="toolbar"><button class="secondary" id="backup">Exportar copia</button><button class="secondary" id="importBtn">Importar copia</button></div>
+<input type="file" id="importFile" accept="application/json" hidden>
+</main>
+<dialog id="editor"><form method="dialog" class="modal" id="entryForm"><h2 id="formTitle">Registrar horario</h2>
+<div class="field"><label for="date">Fecha</label><input id="date" type="date" required></div>
+<div class="field"><label>Hora de entrada (12 horas)</label><div class="timeparts"><select id="inHour"></select><select id="inMin"></select><select id="inAmpm"><option>AM</option><option>PM</option></select></div></div>
+<div class="field"><label>Hora de salida (12 horas)</label><div class="timeparts"><select id="outHour"></select><select id="outMin"></select><select id="outAmpm"><option>AM</option><option>PM</option></select></div></div>
+<div class="muted">Sin descanso. Si la salida es igual o anterior a la entrada, se interpreta como el día siguiente.</div>
+<div class="actions"><button type="button" class="cancel" id="cancel">Cancelar</button><button type="submit" class="save">Guardar</button></div>
+<div class="actions" id="deleteRow" style="display:none"><button type="button" class="danger" id="delete">Eliminar registro</button></div>
+</form></dialog>
+<dialog id="annualDialog"><div class="modal"><h2>Resumen anual</h2><div id="annualContent"></div><div class="actions"><button class="save" id="closeAnnual">Cerrar</button></div></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('hoursAppData')||'{"entries":[],"payments":{},"rate":5}');
+let view=new Date();view.setDate(1);let editing=null,driveToken=null,driveFileId=localStorage.getItem('driveBackupFileId')||null,folderId=localStorage.getItem('driveFolderId')||null,syncTimer=null;
+const CLIENT_ID='PEGA_AQUI_TU_CLIENT_ID_DE_GOOGLE';
+const SCOPES='https://www.googleapis.com/auth/drive.file';
+const fmtMoney=n=>new Intl.NumberFormat('es-DE',{style:'currency',currency:'EUR'}).format(n||0),pad=n=>String(n).padStart(2,'0'),key=d=>d.slice(0,7);
+const monthName=d=>new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'}).format(d),save=()=>localStorage.setItem('hoursAppData',JSON.stringify(data)),dateObj=s=>new Date(s+'T12:00:00');
+function toMinutes(h,m,a){return ((h%12)+(a==='PM'?12:0))*60+m}
+function hours(e){let start=toMinutes(+e.ih,+e.im,e.ia),end=toMinutes(+e.oh,+e.om,e.oa);if(end<=start)end+=1440;return(end-start)/60}
+function niceTime(h,m,a){return `${h}:${pad(m)} ${a}`}
+function setStatus(msg,ok=false){$('syncStatus').textContent=msg;$('syncStatus').className='sync'+(ok?' ok':'')}
+function populate(){for(let id of ['inHour','outHour'])$(id).innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');for(let id of ['inMin','outMin'])$(id).innerHTML=Array.from({length:60},(_,i)=>`<option value="${i}">${pad(i)}</option>`).join('')}
+function render(){let mk=key(`${view.getFullYear()}-${pad(view.getMonth()+1)}-01`);$('monthTitle').textContent=monthName(view);$('rate').value=data.rate??5;$('rateLabel').textContent=fmtMoney(data.rate||0)+'/h';let list=data.entries.filter(e=>key(e.date)===mk).sort((a,b)=>a.date.localeCompare(b.date));let total=list.reduce((s,e)=>s+hours(e),0),sat=0,sun=0;list.forEach(e=>{let day=dateObj(e.date).getDay();if(day===6)sat+=hours(e);if(day===0)sun+=hours(e)});let calc=total*(+data.rate||0),real=+(data.payments[mk]||0),paid=(+data.rate||0)>0?real/(+data.rate):0;
+$('totalHours').textContent=total.toFixed(2).replace(/\.?0+$/,'')+' h';$('weekend').textContent=`Sábados: ${sat.toFixed(2)} h | Domingos: ${sun.toFixed(2)} h`;$('calcPay').textContent=fmtMoney(calc);$('realPayLabel').textContent=fmtMoney(real);$('paidHours').textContent=paid.toFixed(2)+' h';$('hourDiff').textContent=(paid-total>=0?'+':'')+(paid-total).toFixed(2)+' h';$('moneyDiff').textContent=(real-calc>=0?'+':'')+fmtMoney(real-calc);$('moneyDiff').className=real-calc<-.005?'diff':'';$('daysCount').textContent=list.length;$('realPay').value=real||'';
+$('entries').innerHTML=list.length?list.map(e=>{let d=dateObj(e.date),day=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(d);return `<article class="card"><div class="entryhead"><span>${day.charAt(0).toUpperCase()+day.slice(1)}</span><span class="datechip">${pad(d.getDate())}/${pad(d.getMonth()+1)}</span></div><div class="entrygrid"><div><small>Entrada</small><b>${niceTime(e.ih,e.im,e.ia)}</b></div><div><small>Salida</small><b>${niceTime(e.oh,e.om,e.oa)}</b></div><div><small>Total</small><b>${hours(e).toFixed(2)} h</b></div><button class="edit" data-edit="${e.id}">✎</button></div></article>`}).join(''):'<div class="card muted" style="text-align:center">Todavía no hay horarios registrados este mes.</div>';document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(b.dataset.edit))}
+function changed(){save();render();scheduleSync()}
+function openEditor(id=null){editing=id;let e=id?data.entries.find(x=>x.id===id):null;$('formTitle').textContent=e?'Editar horario':'Registrar horario';$('date').value=e?.date||`${view.getFullYear()}-${pad(view.getMonth()+1)}-01`;if(!e){$('inHour').value=9;$('inMin').value=0;$('inAmpm').value='AM';$('outHour').value=5;$('outMin').value=0;$('outAmpm').value='PM'}else{for(let [id,v] of [['inHour',e.ih],['inMin',e.im],['inAmpm',e.ia],['outHour',e.oh],['outMin',e.om],['outAmpm',e.oa]])$(id).value=v}$('deleteRow').style.display=e?'flex':'none';$('editor').showModal()}
+$('entryForm').onsubmit=ev=>{ev.preventDefault();let e={id:editing||String(Date.now()),date:$('date').value,ih:$('inHour').value,im:$('inMin').value,ia:$('inAmpm').value,oh:$('outHour').value,om:$('outMin').value,oa:$('outAmpm').value};if(editing)data.entries=data.entries.map(x=>x.id===editing?e:x);else data.entries.push(e);view=new Date(e.date+'T12:00:00');view.setDate(1);changed();$('editor').close()};
+$('cancel').onclick=()=>$('editor').close();$('delete').onclick=()=>{if(confirm('¿Eliminar este registro?')){data.entries=data.entries.filter(x=>x.id!==editing);changed();$('editor').close()}};
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);render()};$('next').onclick=()=>{view.setMonth(view.getMonth()+1);render()};
+$('rate').onchange=()=>{data.rate=Math.max(0,+$('rate').value||0);changed()};$('realPay').onchange=()=>{let mk=key(`${view.getFullYear()}-${pad(view.getMonth()+1)}-01`);data.payments[mk]=Math.max(0,+$('realPay').value||0);changed()};
+$('add').onclick=()=>openEditor();$('annual').onclick=()=>{let y=view.getFullYear(),months=Array.from({length:12},(_,i)=>{let k=`${y}-${pad(i+1)}`,es=data.entries.filter(e=>key(e.date)===k),h=es.reduce((s,e)=>s+hours(e),0),real=+(data.payments[k]||0);return{name:new Intl.DateTimeFormat('es-ES',{month:'long'}).format(new Date(y,i,1)),h,calc:h*(+data.rate||0),real}});$('annualContent').innerHTML=`<p><b>${y}</b> · ${months.reduce((s,m)=>s+m.h,0).toFixed(2)} horas</p>`+months.map(m=>`<div style="padding:8px 0;border-bottom:1px solid #e3e8eb"><b>${m.name}</b><br><span class="muted">${m.h.toFixed(2)} h · Calculado ${fmtMoney(m.calc)} · Real ${fmtMoney(m.real)}</span></div>`).join('');$('annualDialog').showModal()};$('closeAnnual').onclick=()=>$('annualDialog').close();
+$('backup').onclick=()=>downloadBackup();$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async ev=>{try{let x=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(x.entries))throw Error();data=x;changed();alert('Copia importada correctamente')}catch{alert('No se pudo importar ese archivo')}};
+function downloadBackup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='copia-control-horas.json';a.click();URL.revokeObjectURL(a.href)}
+function scheduleSync(){if(!driveToken){setStatus('● Guardado en el teléfono · Drive no conectado');return}clearTimeout(syncTimer);setStatus('● Cambios guardados · sincronización pendiente');syncTimer=setTimeout(()=>syncDrive(),900)}
+async function driveFetch(url,opts={}){opts.headers={...(opts.headers||{}),Authorization:'Bearer '+driveToken};let r=await fetch(url,opts);if(!r.ok)throw new Error('Google Drive respondió '+r.status);return r}
+async function syncDrive(){if(!driveToken){setStatus('● Guardado en el teléfono · conecta Drive');return}if(!navigator.onLine){setStatus('● Sin internet · copia pendiente');return}try{
+ if(!folderId){let q=encodeURIComponent("name='Control de Horas' and mimeType='application/vnd.google-apps.folder' and trashed=false");let r=await driveFetch('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name)');let j=await r.json();folderId=j.files?.[0]?.id;if(!folderId){let f=await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Control de Horas',mimeType:'application/vnd.google-apps.folder'})});folderId=(await f.json()).id}localStorage.setItem('driveFolderId',folderId)}
+ let body=JSON.stringify({...data,backupUpdatedAt:new Date().toISOString()});
+ if(driveFileId){let meta=await driveFetch('https://www.googleapis.com/drive/v3/files/'+driveFileId+'?fields=id,trashed');let m=await meta.json();if(m.trashed)driveFileId=null}
+ if(driveFileId){await driveFetch('https://www.googleapis.com/upload/drive/v3/files/'+driveFileId+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body})}
+ else{let r=await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary=hoursboundary'},body:'--hoursboundary\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:'respaldo-control-de-horas.json',parents:[folderId],mimeType:'application/json'})+'\r\n--hoursboundary\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--hoursboundary--'});driveFileId=(await r.json()).id;localStorage.setItem('driveBackupFileId',driveFileId)}
+ setStatus('✓ Respaldo actualizado en Google Drive',true)
+ }catch(err){console.error(err);setStatus('● No se pudo sincronizar · se conserva en el teléfono')}}
+$('driveConnect').onclick=()=>{if(CLIENT_ID.startsWith('PEGA_')){alert('Antes hay que configurar un Client ID de Google Cloud para esta aplicación. Las instrucciones están en el archivo LEEME-DRIVE.txt.');return}if(!window.google?.accounts?.oauth2){alert('No se pudo cargar el servicio de acceso de Google. Comprueba tu conexión.');return}let client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPES,callback:async response=>{if(response.error){setStatus('● No se pudo conectar con Drive');return}driveToken=response.access_token;setStatus('● Cuenta autorizada · sincronizando…');await syncDrive()}});client.requestAccessToken({prompt:'consent'})};
+window.addEventListener('online',()=>{if(driveToken)syncDrive()});window.addEventListener('offline',()=>setStatus('● Sin internet · datos guardados localmente'));
+populate();render();if(driveFileId)setStatus('● Hay un respaldo anterior en Drive · conecta para continuar');
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
