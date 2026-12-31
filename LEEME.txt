@@ -1,14 +1,18 @@
-CONTROL DE HORAS V5
+CONTROL DE HORAS V6
 
-Esta versión identifica claramente V5 en el título de la pestaña, en la cabecera de la aplicación y en el nombre de instalación de Android.
+CAMBIOS DE V6
+- Calendario reorganizado: de lunes a viernes se muestran en casillas compactas.
+- Sábados y domingos conservan casillas grandes con horarios, estado y horas.
+- Los días laborables con registros excepcionales muestran un indicador y se pueden abrir para editar.
+- El calendario se adapta al ancho del móvil sin desplazamiento horizontal.
+- La identificación V6 aparece en la pestaña, cabecera, nombre de instalación, respaldo exportado e informe.
+- Se actualizó la caché del service worker a V6.
 
-INSTALACIÓN Y PRUEBA
-1. Conserva tu respaldo JSON.
+INSTALACIÓN
+1. Conserva un respaldo JSON antes de actualizar.
 2. Descomprime este ZIP.
 3. Reemplaza en GitHub Pages los cuatro archivos: index.html, manifest.json, sw.js y LEEME.txt.
 4. Espera a que GitHub Pages publique los cambios y recarga la página.
-5. Si Android sigue mostrando un nombre antiguo, cierra la aplicación instalada y actualiza la página en Chrome. El nombre de una PWA ya instalada puede quedar guardado por Android; en ese caso, elimina solo el acceso directo antiguo y vuelve a instalar desde Chrome después de comprobar V5.
+5. Comprueba que la cabecera y la pestaña indiquen V6. Si el icono instalado conserva el nombre anterior, elimina únicamente ese acceso directo y vuelve a instalar desde Chrome.
 
-DATOS
-- Se conserva la clave de almacenamiento existente (hoursAppDataV3 / hoursAppDataV2). No borres los datos del navegador.
-- El identificador de almacenamiento interno V3 no es el número visible de la versión; se mantiene deliberadamente para no perder compatibilidad con los registros.
+IMPORTANTE: no borres los datos del sitio ni el almacenamiento del navegador. La aplicación conserva la misma clave de almacenamiento para mantener los registros existentes.
