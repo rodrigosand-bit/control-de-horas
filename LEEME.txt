@@ -1,25 +1,29 @@
-CONTROL DE HORAS — versión con integración preparada para Google Drive
+CONTROL DE HORAS V3
 
-IMPORTANTE: la sincronización con Drive NO funcionará hasta configurar un Client ID propio de Google Cloud. No se puede usar de forma segura una credencial genérica compartida.
+Esta es una versión nueva para probar por separado. No reemplaces todavía la versión publicada en GitHub Pages.
 
-Configuración resumida:
-1. En Google Cloud Console crea un proyecto.
-2. Habilita Google Drive API.
-3. Configura OAuth consent screen (tipo External si corresponde; añade tu cuenta como usuario de prueba mientras esté en Testing).
-4. Crea un OAuth Client ID de tipo Web application.
-5. Añade el origen HTTPS donde alojarás la aplicación en Authorized JavaScript origins (por ejemplo https://tu-dominio.example). No uses file://.
-6. Copia el Client ID y reemplaza en index.html:
-   const CLIENT_ID='PEGA_AQUI_TU_CLIENT_ID_DE_GOOGLE';
-   por el Client ID terminado en .apps.googleusercontent.com.
-7. Publica los archivos por HTTPS y abre la aplicación en Chrome Android.
+INSTALACIÓN Y PRUEBA
+1. Conserva la versión publicada y tu archivo de respaldo JSON.
+2. Descomprime este ZIP en una carpeta nueva.
+3. Puedes abrir index.html en un navegador de escritorio para revisar la interfaz. Para instalar como PWA y probar el Service Worker, debe estar alojada mediante HTTPS.
+4. Para recuperar tus registros, abre la app V3 y pulsa “Importar respaldo”. Selecciona tu archivo JSON exportado anteriormente. La V3 también puede importar respaldos V2.
+5. Comprueba jornadas, horarios y pagos antes de publicar esta versión.
 
-Funcionamiento:
-- Los registros se guardan primero en localStorage del teléfono.
-- Al registrar, editar, borrar, cambiar la tarifa o el pago real, intenta actualizar un único archivo JSON en la carpeta "Control de Horas" de Drive.
-- Si no hay internet, los cambios permanecen localmente y se intenta sincronizar cuando vuelve la conexión mientras la sesión de autorización siga vigente.
-- Para reconectar tras expirar el token, pulsa "Conectar Google Drive" otra vez.
-- La app solicita el permiso drive.file, que limita el acceso a los archivos creados/abiertos por esta aplicación.
-- Conserva también una copia exportada periódicamente.
+CAMBIO PRINCIPAL V3
+- Los fines de semana alternan dos colores claramente diferenciados: sábado y domingo de la misma pareja comparten color; la pareja siguiente cambia de color. La alternancia continúa entre meses y años.
+- Se mantiene la codificación de estado mediante bordes: pendiente, confirmado, vencido y libre.
+- Los datos de la versión anterior se conservan al migrar: la V3 usa un almacenamiento nuevo y lee primero los datos V3 o V2 existentes.
 
-Limitación de esta entrega:
-El código de Drive está preparado, pero no se ha conectado a tu cuenta ni se ha probado con un Client ID real. La app aún no genera un APK nativo. La autorización de Google puede requerir volver a pulsar conectar cuando caduque el token.
+FUNCIONES INCLUIDAS
+- Calendario de lunes a domingo con sábados y domingos precargados como pendientes de confirmar.
+- Horarios habituales editables: sábado 06:00–08:00 y domingo 16:00–18:30.
+- Doble jornada mediante “Añadir turno”.
+- Estados pendiente, confirmado y día libre; los pendientes no se suman a las horas trabajadas.
+- Tarifa, RV, otros descuentos y pago recibido configurables por mes.
+- Resumen mensual, resumen anual 2026/2027 e informe imprimible/guardar como PDF.
+- Cierre y desbloqueo visual del mes.
+- Interfaz en español y alemán estándar de Alemania (Hochdeutsch).
+- Exportación de respaldo con nombre respaldo_control_horas_v3.json; importación de respaldos V2 y del formato anterior.
+
+PRIVACIDAD Y RESPALDOS
+Los registros se guardan localmente en el almacenamiento del navegador. La app no envía jornadas ni pagos a un servidor. Exporta respaldos periódicamente. El cierre de mes es un bloqueo visual, no una protección criptográfica.
