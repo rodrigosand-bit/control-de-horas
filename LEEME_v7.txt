@@ -1,0 +1,32 @@
+CONTROL DE HORAS V7
+
+CAMBIOS DE ESTA ENTREGA
+- Se mantiene index.html como punto de entrada fijo para GitHub Pages.
+- Los archivos auxiliares ahora llevan versión en el nombre: manifest_v7.json y sw_v7.js.
+- La versión V7 aparece en el título de la pestaña, cabecera, nombre de instalación, respaldo e informe.
+- Se actualizó el nombre de la caché y el registro del Service Worker para V7.
+- Se conserva la clave de almacenamiento local utilizada por la versión anterior; los registros existentes no se migran ni se borran.
+
+ARCHIVOS QUE DEBES SUBIR A LA RAÍZ DEL REPOSITORIO
+1. index.html (reemplaza el existente).
+2. manifest_v7.json (archivo nuevo).
+3. sw_v7.js (archivo nuevo).
+4. LEEME_v7.txt (este archivo).
+
+LIMPIEZA DE ARCHIVOS ANTIGUOS
+- Puedes eliminar manifest.json y sw.js antiguos del repositorio después de subir los archivos nuevos.
+- NO elimines index.html.
+- No borres datos del sitio ni almacenamiento del navegador.
+
+ACTUALIZACIÓN
+1. Antes de actualizar, exporta un respaldo JSON desde la aplicación.
+2. Sube/reemplaza los archivos indicados en la raíz del repositorio.
+3. Comprueba que index.html referencia manifest_v7.json y registra sw_v7.js.
+4. Espera la publicación de GitHub Pages y abre la página. Recarga una vez.
+5. Comprueba que la pestaña y la cabecera indiquen V7.
+6. Si el acceso directo instalado conserva el nombre anterior, elimina solamente el acceso directo y vuelve a instalar la PWA desde Chrome. No borres los datos del sitio.
+
+IMPORTANTE
+- index.html conserva su nombre porque GitHub Pages necesita un punto de entrada convencional.
+- Los archivos auxiliares incluyen el número de versión para identificar con claridad cada entrega.
+- Los respaldos anteriores siguen siendo compatibles con la importación de la aplicación.
