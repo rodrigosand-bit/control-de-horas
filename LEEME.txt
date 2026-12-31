@@ -1,29 +1,14 @@
-CONTROL DE HORAS V3
+CONTROL DE HORAS V5
 
-Esta es una versión nueva para probar por separado. No reemplaces todavía la versión publicada en GitHub Pages.
+Esta versión identifica claramente V5 en el título de la pestaña, en la cabecera de la aplicación y en el nombre de instalación de Android.
 
 INSTALACIÓN Y PRUEBA
-1. Conserva la versión publicada y tu archivo de respaldo JSON.
-2. Descomprime este ZIP en una carpeta nueva.
-3. Puedes abrir index.html en un navegador de escritorio para revisar la interfaz. Para instalar como PWA y probar el Service Worker, debe estar alojada mediante HTTPS.
-4. Para recuperar tus registros, abre la app V3 y pulsa “Importar respaldo”. Selecciona tu archivo JSON exportado anteriormente. La V3 también puede importar respaldos V2.
-5. Comprueba jornadas, horarios y pagos antes de publicar esta versión.
+1. Conserva tu respaldo JSON.
+2. Descomprime este ZIP.
+3. Reemplaza en GitHub Pages los cuatro archivos: index.html, manifest.json, sw.js y LEEME.txt.
+4. Espera a que GitHub Pages publique los cambios y recarga la página.
+5. Si Android sigue mostrando un nombre antiguo, cierra la aplicación instalada y actualiza la página en Chrome. El nombre de una PWA ya instalada puede quedar guardado por Android; en ese caso, elimina solo el acceso directo antiguo y vuelve a instalar desde Chrome después de comprobar V5.
 
-CAMBIO PRINCIPAL V3
-- Los fines de semana alternan dos colores claramente diferenciados: sábado y domingo de la misma pareja comparten color; la pareja siguiente cambia de color. La alternancia continúa entre meses y años.
-- Se mantiene la codificación de estado mediante bordes: pendiente, confirmado, vencido y libre.
-- Los datos de la versión anterior se conservan al migrar: la V3 usa un almacenamiento nuevo y lee primero los datos V3 o V2 existentes.
-
-FUNCIONES INCLUIDAS
-- Calendario de lunes a domingo con sábados y domingos precargados como pendientes de confirmar.
-- Horarios habituales editables: sábado 06:00–08:00 y domingo 16:00–18:30.
-- Doble jornada mediante “Añadir turno”.
-- Estados pendiente, confirmado y día libre; los pendientes no se suman a las horas trabajadas.
-- Tarifa, RV, otros descuentos y pago recibido configurables por mes.
-- Resumen mensual, resumen anual 2026/2027 e informe imprimible/guardar como PDF.
-- Cierre y desbloqueo visual del mes.
-- Interfaz en español y alemán estándar de Alemania (Hochdeutsch).
-- Exportación de respaldo con nombre respaldo_control_horas_v3.json; importación de respaldos V2 y del formato anterior.
-
-PRIVACIDAD Y RESPALDOS
-Los registros se guardan localmente en el almacenamiento del navegador. La app no envía jornadas ni pagos a un servidor. Exporta respaldos periódicamente. El cierre de mes es un bloqueo visual, no una protección criptográfica.
+DATOS
+- Se conserva la clave de almacenamiento existente (hoursAppDataV3 / hoursAppDataV2). No borres los datos del navegador.
+- El identificador de almacenamiento interno V3 no es el número visible de la versión; se mantiene deliberadamente para no perder compatibilidad con los registros.
