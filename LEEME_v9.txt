@@ -1,0 +1,11 @@
+CONTROL DE HORAS V9
+
+Corrección: los campos de entrada y salida vuelven a utilizar el selector nativo de hora del teléfono (hora y minutos), compatible con Firefox y Chrome. Los datos se guardan en el formato de 12 horas que utiliza la aplicación.
+
+Para actualizar en GitHub Pages:
+1. Reemplaza index.html.
+2. Sube manifest_v9.json y sw_v9.js.
+3. Elimina manifest_v8.json y sw_v8.js antiguos después de subir los nuevos.
+4. No borres los datos del navegador ni el almacenamiento del sitio.
+
+La aplicación mantiene la clave de almacenamiento existente.
