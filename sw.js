@@ -1,4 +1,4 @@
-const CACHE='control-horas-v3-cache-1';
+const CACHE='control-horas-v4-cache-1';
 const FILES=['./','./index.html','./manifest.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
